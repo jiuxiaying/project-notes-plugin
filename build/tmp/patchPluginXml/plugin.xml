@@ -1,0 +1,21 @@
+<idea-plugin>
+  <idea-version since-build="242" />
+  <id>com.github.projectnotes</id>
+  <name>Project Notes</name>
+  <version>1.0.0</version>
+  <vendor>projectnotes</vendor>
+  <description><![CDATA[Adds a "Project Notes" tab to the Welcome Screen, allowing you to annotate each recent project with custom notes.
+    Notes are stored globally in the IDE configuration directory, independent of project directories.]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="com.github.projectnotes.ProjectNotesService" />
+    <applicationService serviceInterface="com.intellij.ide.RecentProjectListActionProvider" serviceImplementation="com.github.projectnotes.NotesRecentProjectListActionProvider" overrides="true" />
+  </extensions>
+  <actions>
+    <action id="ProjectNotes.Popup" class="com.github.projectnotes.ProjectNotesPopupAction" text="Project Notes" description="Show project notes popup" icon="AllIcons.General.Note">
+      <add-to-group group-id="MainToolbarLeft" anchor="last" />
+      <add-to-group group-id="ToolsMenu" anchor="last" />
+      <keyboard-shortcut keymap="$default" first-keystroke="alt N" />
+    </action>
+  </actions>
+</idea-plugin>
